@@ -1,0 +1,48 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+/*----------------------- 🔶🔶🔶PC全体設定🔶🔶🔶 -----------------------*/
+html {
+  scroll-behavior: smooth;
+}
+
+a{
+    text-decoration: none;
+    color:inherit;
+}
+
+.rubik-<uniquifier> {
+  font-family: "Rubik", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.asset-regular {
+  font-family: "Asset", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.ballet-<uniquifier> {
+  font-family: "Ballet", cursive;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/*----------------------- 🔶🔶🔶PCヘッダー🔶🔶🔶 -----------------------*/
+
+
+
+/*----------------------- 🔶🔶🔶PCフッター🔶🔶🔶 -----------------------*/
+
+
+/*----------------------- 🔶🔶🔶PCTOPページ🔶🔶🔶 -----------------------*/
+
+
+/*----------------------- 🔷🔷🔷SPヘッダー🔷🔷🔷 -----------------------*/
+
+
+/*----------------------- 🔷🔷🔷SPフッター🔷🔷🔷 -----------------------*/

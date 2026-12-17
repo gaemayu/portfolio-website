@@ -1,0 +1,211 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Mayuko Gunji | Portfolio</title>
+
+<!-----------------💜💜💜 ビューポート 💜💜💜----------------->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
+<script src="js/jquery-1.11.2.min.js"></script>
+
+<!-----------------💜💜💜 横流し 💜💜💜----------------->
+<script src="js/slick-1.8.1/slick/slick.min.js"></script>
+<link href="js/slick-1.8.1/slick/slick.css" rel="stylesheet">
+<link href="js/slick-1.8.1/slick/slick-theme.css" rel="stylesheet">
+
+<!-----------------💜💜💜 ハンバーガー 💜💜💜----------------->
+<script src="js/menu.js" defer></script>
+
+<!-----------------💜💜💜 フェードイン 💜💜💜----------------->
+<script src="js/jquery.inview-master/jquery.inview.min.js"></script>
+
+<!-----------------💜💜💜 ready関数 💜💜💜----------------->
+<script>
+$(function(){
+  $('.movies').slick({
+    autoplay: true, // 自動でスクロール
+    autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
+    speed: 9000, // スライドが流れる速度を設定
+    cssEase: "linear", // スライドの流れ方を等速に設定
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: false, // 操作による切り替えはさせない
+    arrows: false, // 矢印非表示
+    pauseOnFocus: false, // スライダーをフォーカスした時にスライドを停止させるか
+    pauseOnHover: false, // スライダーにマウスホバーした時にスライドを停止させるか
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+// スクロールして表示領域に入ったらclass付与
+$(function () {
+  $(".js-fadeUp").on("inview", function () {
+    $(this).addClass("is-inview");
+  });
+});
+
+</script>
+
+<script>
+$(function(){
+  $('.goodsslider').slick({
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: true,
+    arrows: true, // 矢印非表示
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+$(function () {
+  $(".regular_3").slick({
+  autoplay:true,
+    infinite: true, // スライドのループを有効にするか
+    slidesToShow: 5, // 表示するスライド数を設定
+    slidesToScroll: 1 // スクロールするスライド数を設定
+  });
+});
+</script>
+
+<!-----------------💛💛💛 フォント 💛💛💛----------------->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asset&family=Ballet:opsz@16..72&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="top">
+
+<!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
+<header>
+
+<nav class="global-nav">
+    <a href="#about">ABOUT</a>
+    <a href="#work">WORK</a>
+    <div class="name">MAYUKO GUNJI</div>
+    <a href="#gallery">GALLERY</a>
+    <a href="#contact">CONTACT</a>
+</nav>
+
+</header>
+
+
+
+<main>
+<!-----------------💛💛💛 ABOUT 💛💛💛----------------->
+
+  <section id="about">
+    <h2>ABOUT</h2>
+    <!-- ABOUTの内容 -->
+  </section>
+
+<!-----------------💛💛💛 WORKS 💛💛💛----------------->
+
+  <section id="work">
+    <h2>WORK</h2>
+    <!-- WORKの内容 -->
+  </section>
+
+<!-----------------💛💛💛 GALLERY 💛💛💛----------------->
+
+  <section id="gallery">
+    <h2>GALLERY</h2>
+    <!-- GALLERYの内容 -->
+  </section>
+  
+<!-----------------💛💛💛 CONTACT 💛💛💛----------------->
+
+  <section id="contact">
+    <h2>CONTACT</h2>
+    <!-- CONTACTの内容 -->
+  </section>
+
+</main>
+
+
+
+
+
+
+
+<!-----------------💛💛💛 フッター 💛💛💛----------------->
+
+<footer>
+
+<nav>
+    <ul>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="line-up/index.html">Movies</a></div>
+            <span class="footerjp">作品情報</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="time table/index.html">Time Table</a></div>
+            <span class="footerjp">タイムテーブル</span></div>
+        </li>        <li><div class="footerlist">
+            <div class="footerlink"><a href="food/index.html">Foods</a></div>
+            <span class="footerjp">出展者情報</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="goods/index.html">Goods</a></div>
+            <span class="footerjp">公式グッズ</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="access/index.html">Access</a></div>
+            <span class="footerjp">アクセス</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="contact/index.html">Contact</a></div>
+            <span class="footerjp">お問い合わせ</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="privacy policy/index.html">Privacy Policy</a></div>
+            <span class="footerjp">プライバシーポリシー</span></div>
+        </li>        
+    </ul>
+</nav>
+
+<div class="footerlogo">
+    <img src="img/YCF.png" alt="代々木映画祭" width="80">
+</div>
+
+<div class="snsicon">
+    <a href="💛"><img src="img/Instacon.png" alt="公式インスタグラム"height="25"></a>
+    <a href="💛"><img src="img/Xicon.png" alt="公式エックス" height="25"></a>
+</div>
+
+<div class="copyright">
+    <p>@2026 Yoyogi Cinema Festival</p>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
