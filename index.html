@@ -6,6 +6,7 @@
 
 <!-----------------💜💜💜 ビューポート 💜💜💜----------------->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#740040">
 
 <link href="css/reset.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
@@ -93,45 +94,116 @@ $(function () {
 <body class="top">
 
 <!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
-<header>
+<!-- 銀色の装飾画像：フォルダーより奥、ナビ文字より手前に配置 -->
+<img class="header-ornament" src="img/navi.png" alt="" aria-hidden="true">
 
-<nav class="global-nav">
-    <a href="#about">ABOUT</a>
-    <a href="#work">WORK</a>
-    <div class="name">MAYUKO GUNJI</div>
-    <a href="#gallery">GALLERY</a>
-    <a href="#contact">CONTACT</a>
-</nav>
+<header class="site-header" id="siteHeader">
+  <nav class="global-nav">
 
+    <!-- 左側 -->
+    <div class="nav-left">
+      <a href="#about">ABOUT</a>
+      <a href="#work">WORK</a>
+    </div>
+
+    <!-- 中央ロゴ -->
+    <a class="brand-mark" href="#top">
+      <span class="brand-name">MAYUKO GUNJI</span>
+      <span class="brand-script">Portfolio</span>
+    </a>
+
+    <!-- 右側 -->
+    <div class="nav-right">
+      <a href="#gallery">GALLERY</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+
+  </nav>
 </header>
 
+<!-- スクロールに合わせて動くフォルダー。画像と中身をDIVごと動かす -->
 
 
-<main>
+<div class="folder-stage" aria-label="スクロールに合わせて展開するフォルダー">
+
 <!-----------------💛💛💛 ABOUT 💛💛💛----------------->
 
-  <section id="about">
-    <h2>ABOUT</h2>
-    <!-- ABOUTの内容 -->
-  </section>
+  <!-- 奥：ブルー -->
+  <article class="folder folder--blue" data-folder="blue" aria-label="ブルーのフォルダー">
+    <img class="folder-texture" src="img/file_blue_cutout.png" alt="" aria-hidden="true">
+    <div class="folder-content">
+      <!-- ブルーのフォルダー内に表示する内容をここに追加 -->
+
+      
+
+
+
+
+
+
+
+    </div>
+  </article>
 
 <!-----------------💛💛💛 WORKS 💛💛💛----------------->
 
-  <section id="work">
-    <h2>WORK</h2>
+  <!-- 中：ゼブラ -->
+  <article class="folder folder--zebra" data-folder="zebra" aria-label="ゼブラ柄のフォルダー">
+    <img class="folder-texture" src="img/file_zebra_cutout.png" alt="" aria-hidden="true">
+    <div class="folder-content">
+      <!-- ゼブラ柄のフォルダー内に表示する内容をここに追加 -->
+
+
+
+
+
+
+
+
+
+    </div>
+  </article>
+  
+<!-----------------💛💛💛 GALLERY 💛💛💛----------------->
+
+  <!-- 手前：グリーン -->
+  <article class="folder folder--green" data-folder="green" aria-label="グリーンのフォルダー">
+    <img class="folder-texture" src="img/file_green_cutout.png" alt="" aria-hidden="true">
+    <div class="folder-content">
+      <!-- グリーンのフォルダー内に表示する内容をここに追加 -->
+
+
+
+
+
+
+
+      
+    </div>
+  </article>
+</div>
+
+
+
+<main id="top">
+
+  <section id="about" class="page-section page-section--about">
+    <!-- ABOUTの内容 -->
+  </section>
+
+
+  <section id="work" class="page-section page-section--work">
     <!-- WORKの内容 -->
   </section>
 
-<!-----------------💛💛💛 GALLERY 💛💛💛----------------->
 
-  <section id="gallery">
-    <h2>GALLERY</h2>
+  <section id="gallery" class="page-section page-section--gallery">
     <!-- GALLERYの内容 -->
   </section>
   
 <!-----------------💛💛💛 CONTACT 💛💛💛----------------->
 
-  <section id="contact">
+  <section id="contact" class="page-section page-section--contact">
     <h2>CONTACT</h2>
     <!-- CONTACTの内容 -->
   </section>
@@ -146,52 +218,9 @@ $(function () {
 
 <!-----------------💛💛💛 フッター 💛💛💛----------------->
 
-<footer>
-
-<nav>
-    <ul>
-        <li><div class="footerlist">
-            <div class="footerlink"><a href="line-up/index.html">Movies</a></div>
-            <span class="footerjp">作品情報</span></div>
-        </li>
-        <li><div class="footerlist">
-            <div class="footerlink"><a href="time table/index.html">Time Table</a></div>
-            <span class="footerjp">タイムテーブル</span></div>
-        </li>        <li><div class="footerlist">
-            <div class="footerlink"><a href="food/index.html">Foods</a></div>
-            <span class="footerjp">出展者情報</span></div>
-        </li>
-        <li><div class="footerlist">
-            <div class="footerlink"><a href="goods/index.html">Goods</a></div>
-            <span class="footerjp">公式グッズ</span></div>
-        </li>
-        <li><div class="footerlist">
-            <div class="footerlink"><a href="access/index.html">Access</a></div>
-            <span class="footerjp">アクセス</span></div>
-        </li>
-        <li><div class="footerlist">
-            <div class="footerlink"><a href="contact/index.html">Contact</a></div>
-            <span class="footerjp">お問い合わせ</span></div>
-        </li>
-        <li><div class="footerlist">
-            <div class="footerlink"><a href="privacy policy/index.html">Privacy Policy</a></div>
-            <span class="footerjp">プライバシーポリシー</span></div>
-        </li>        
-    </ul>
-</nav>
-
-<div class="footerlogo">
-    <img src="img/YCF.png" alt="代々木映画祭" width="80">
-</div>
-
-<div class="snsicon">
-    <a href="💛"><img src="img/Instacon.png" alt="公式インスタグラム"height="25"></a>
-    <a href="💛"><img src="img/Xicon.png" alt="公式エックス" height="25"></a>
-</div>
-
-<div class="copyright">
-    <p>@2026 Yoyogi Cinema Festival</p>
-</div>
+<footer class="site-footer">
+  <p>© 2026 MAYUKO GUNJI</p>
+  <a href="#top">BACK TO TOP ↑</a>
 </footer>
 
 
@@ -206,6 +235,7 @@ $(function () {
 
 
 
+  <script src="js/folder-scroll.js" defer></script>
 </body>
 
 </html>

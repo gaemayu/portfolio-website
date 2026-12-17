@@ -1,16 +1,14 @@
 @charset "utf-8";
-/* CSS Document */
 
-
-/*----------------------- 🔶🔶🔶PC全体設定🔶🔶🔶 -----------------------*/
-html {
-  scroll-behavior: smooth;
+ :root {
+  --plum: #5b0d38;
+  --blue: #C7E6EE;
+  --lime: #B2DB57;
+  /* ナビ画像下端までをページの上部余白として確保 */
+  --header-height: clamp(220px, 16.5vw, 340px);
+  --folder-width: min(95vw, 1740px);
 }
 
-a{
-    text-decoration: none;
-    color:inherit;
-}
 
 .rubik-<uniquifier> {
   font-family: "Rubik", sans-serif;
@@ -19,30 +17,335 @@ a{
   font-style: normal;
 }
 
-.asset-regular {
-  font-family: "Asset", serif;
-  font-weight: 400;
-  font-style: normal;
+* {
+  box-sizing: border-box;
 }
 
-.ballet-<uniquifier> {
-  font-family: "Ballet", cursive;
+html {
+  scroll-behavior: smooth;
+  /* セクションのアンカー位置をヘッダーの高さ分だけ下げる */
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--plum);
+  font-family: "Rubik", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =====================================================
+   HEADER
+   navi.png（2165×556）の比率を維持したまま画面上へずらす。
+   これで上端はカンプのように画面外へ切れ、中央のハートまで見える。
+   装飾画像はフォルダーの奥、ナビ文字はフォルダーより手前。
+===================================================== */
+.header-ornament {
+  position: fixed;
+  top: -6vw;
+  left: 0;
+  z-index: 10;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 15;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+
+.global-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 85%;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  pointer-events: auto;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.nav-left a,
+.nav-right a{
+  padding: 4px 6px;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 1px rgba(66, 66, 66, 0.8),
+    0 0 5px rgba(255,255,255,0.45);
+  transition: transform 180ms ease, opacity 180ms ease;
+
+  font-family: "Rubik", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 400;
+  font-weight: 900;
   font-style: normal;
+  color: var(--plum);
+  letter-spacing: -0.1em;
 }
 
-/*----------------------- 🔶🔶🔶PCヘッダー🔶🔶🔶 -----------------------*/
+footer a,
+footer p{
+  font-family: "Rubik", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+  color: var(--blue);
+  letter-spacing: -0.1em;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+  transform: translateY(-2px) scale(1.05);
+  opacity: 0.72;
+}
 
 
 
-/*----------------------- 🔶🔶🔶PCフッター🔶🔶🔶 -----------------------*/
 
 
-/*----------------------- 🔶🔶🔶PCTOPページ🔶🔶🔶 -----------------------*/
+.brand-mark {
+  position: relative;
+  display: block;
+
+  flex: 0 1 700px;
+  width: min(48vw, 700px);
+  max-width: 700px;
+  min-width: 0;
+
+  text-align: center;
+  white-space: nowrap;
+  margin: 0 40px;
+}
 
 
-/*----------------------- 🔷🔷🔷SPヘッダー🔷🔷🔷 -----------------------*/
+
+/* Portfolioの筆記体ロゴ */
+.brand-script {
+  position: absolute;
+  top: 0.34em;
+  left: 50%;
+  z-index: 2;
+
+  color: #D8F5F5;
+  font-family: "Ballet", cursive;
+  font-size: 100px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+
+  text-shadow: 0 1px 3px rgba(20, 40, 45, 0.55);
+
+  transform: translateX(-50%) rotate(-7deg);
+  pointer-events: none;
+}
+
+/* MAYUKO GUNJIの文字 */
+.brand-name {
+  display: block;
+  color: var(--plum);
+  font-family: "Asset", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  transform: scaleX(0.92);
+  transform-origin: center top;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================================
+   FOLDER STAGE
+   ステージのoverflowでフォルダーの上下端を切らない。
+   各 .folder 自体にtransformをかけるので中身も一緒に傾く。
+===================================================== */
+.folder-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.folder {
+  position: absolute;
+  top: 52%;
+  left: 0;
+  width: var(--folder-width);
+  aspect-ratio: 1865 / 762;
+  height: auto;
+  transform: translate3d(var(--x, -90vw), calc(-50% + var(--y, 0vh)), 0)
+             rotate(var(--rotation, 0deg));
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.14));
+}
+
+/* 奥から手前：ブルー → ゼブラ → グリーン */
+.folder--blue  { z-index: 1; }
+.folder--zebra { z-index: 2; }
+.folder--green { z-index: 3; }
+
+.folder-texture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 文章・写真はこの中へ。親の.folderと一緒に移動・回転する */
+.folder-content {
+  position: absolute;
+  inset: 7% 7% 8% 5%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* =====================================================
+   PAGE SECTIONS
+===================================================== */
+main {
+  position: relative;
+  z-index: 0;
+  padding-top: calc(var(--header-height) + 70vh);
+}
+
+.page-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 28px 5vw;
+}
+
+.page-section--work {
+  min-height: 140vh;
+}
+
+.page-section--gallery {
+  min-height: 180vh;
+}
+
+/* セクションの中身がまだ入っていない時の仮見出し */
+.page-section > h2 {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 5vw 34px;
+  color: #F2EDE3;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.page-section--contact{
+  background-color: var(--blue);
 
 
-/*----------------------- 🔷🔷🔷SPフッター🔷🔷🔷 -----------------------*/
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 760px) {
+  :root {
+    --header-height: clamp(130px, 34vw, 190px);
+    --folder-width: 124vw;
+  }
+
+  .header-ornament {
+    top: -9vw;
+    width: 130vw;
+    left: -15vw;
+  }
+
+  .global-nav {
+    grid-template-columns: 0.8fr 0.8fr 2.2fr 0.8fr 0.8fr;
+    gap: 1px;
+    padding: 18px 2.5% 0;
+    font-size: clamp(8px, 2.1vw, 11px);
+  }
+
+  .global-nav > a:not(.brand-mark) {
+    padding: 3px 1px;
+  }
+
+  .brand-mark {
+    margin-top: 0;
+  }
+
+  .brand-name {
+    font-size: clamp(17px, 4.1vw, 30px);
+    transform: scaleX(0.9);
+  }
+
+  .brand-script {
+    top: 0.38em;
+    font-size: clamp(22px, 6vw, 42px);
+  }
+
+  .folder {
+    top: 50%;
+    aspect-ratio: 1865 / 762;
+  }
+
+  .page-section {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
