@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+
   const stage = document.querySelector(".folder-stage");
   const aboutSection = document.getElementById("about");
   const workSection = document.getElementById("work");

@@ -10,10 +10,10 @@
 }
 
 
-.rubik-<uniquifier> {
+.rubik {
   font-family: "Rubik", sans-serif;
   font-optical-sizing: auto;
-  font-weight: <weight>;
+  font-weight: 900;
   font-style: normal;
 }
 
@@ -204,7 +204,7 @@ footer p{
 
 .folder {
   position: absolute;
-  top: 52%;
+  top: 55%;
   left: 0;
   width: var(--folder-width);
   aspect-ratio: 1865 / 762;
@@ -213,14 +213,52 @@ footer p{
              rotate(var(--rotation, 0deg));
   transform-origin: 50% 50%;
   will-change: transform;
-  pointer-events: none;
+
+  pointer-events: auto;
+cursor: pointer;
+transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.14));
 }
 
 /* 奥から手前：ブルー → ゼブラ → グリーン */
-.folder--blue  { z-index: 1; }
-.folder--zebra { z-index: 2; }
-.folder--green { z-index: 3; }
+/* 初期状態：左側に3枚重ねて収納 */
+.folder--blue {
+  z-index: 1;
+  --x: -78.5vw;
+  --y: -0.6vh;
+  --rotation: -2.8deg;
+}
+
+.folder--zebra {
+  z-index: 2;
+  --x: -82.5vw;
+  --y: 0.4vh;
+  --rotation: 2.7deg;
+}
+
+.folder--green {
+  z-index: 3;
+  --x: -84.5vw;
+  --y: 1.1vh;
+  --rotation: -2.2deg;
+}
+
+/* クリックで開いた状態 */
+.folder--blue.is-open {
+  --x: -3vw;
+  --rotation: 2.8deg;
+}
+
+.folder--zebra.is-open {
+  --x: -6vw;
+  --rotation: -2deg;
+}
+
+.folder--green.is-open {
+  --x: -10.7vw;
+  --rotation: 1.1deg;
+}
 
 .folder-texture {
   position: absolute;
@@ -249,6 +287,11 @@ main {
   position: relative;
   z-index: 0;
   padding-top: calc(var(--header-height) + 70vh);
+}
+
+/* WORKSページだけのコンテンツ開始位置 */
+body.works-page main {
+  padding-top: max(var(--header-height), 20vw);
 }
 
 .page-section {
@@ -287,10 +330,187 @@ main {
 
 .page-section--contact{
   background-color: var(--blue);
+}
 
+/* =====================================================
+   TOP💙💙💙💙ABOUT
+===================================================== */
 
+.folder--blue .folder-content{
+  margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+  border: #5b0d38 solid;
+}
+.folder--blue .folder-content > div{
+  width: 25%;
+  border: #5b0d38 solid;
+}
+
+.folder--blue .profile > img{
+  width: 80%;
+  margin-bottom: 50px;
+}
+
+.folder--blue .profile-title img{
+  width: 20px;
+}
+
+.folder--blue h2{
+  font-family: "Rubik", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  color: var(--plum);
+  letter-spacing: -0.05em;
+  font-size: 20px;
+  margin-bottom: 10px;
 
 }
+
+.folder--blue .language{
+  display: flex;
+  gap: 20px;
+  width: fit-content;
+  margin: 0 auto;
+  border: #5b0d38 solid;
+
+}
+
+.folder--blue .language img{
+  width: 40px;
+}
+
+
+/* CAREER */
+.career_tools > p{
+  font-family: "Kiwi Maru", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: #3d3d3d; 
+  font-size: 10px; 
+  line-height: 20px;
+  margin-bottom: 30px;
+}
+
+/* TOOLS */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 10px 0;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 3px;
+}
+
+.skill-icon {
+  display: block;
+  width: 60%;
+  max-width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+.skill-rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  width: 90%;
+}
+
+.skill-rating img {
+  width: 25%;
+  max-width: 26px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+
+/* DESIGN FIELD */
+.designfield_inner{
+  display: flex;
+
+}
+
+.designfield_icon{
+  width: 30%;
+  border: #5b0d38 solid;
+}
+
+.designfield_icon img{
+  width: 100%;
+}
+
+.designfield_text{
+  width: 70%;
+  padding-left:10px;
+}
+
+.designfield_text h3{
+  border: #5b0d38 solid;
+
+}
+
+.designfield_text p{
+  border: #5b0d38 solid;
+
+}
+
+
+/* =====================================================
+   WORKS💙💙💙💙
+===================================================== */
+
+/* WORKSページだけヘッダーを動かす */
+body.works-page .header-ornament,
+body.works-page .site-header {
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+/* WORKSページだけスクロールで隠す */
+body.works-page .header-ornament.is-hidden,
+body.works-page .site-header.is-hidden {
+    transform: translateY(-110%);
+}
+
+
+.works{
+  width: 60%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.works img {
+  filter: drop-shadow(8px 8px 12px rgba(0, 0, 0, 0.519));
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* =====================================================

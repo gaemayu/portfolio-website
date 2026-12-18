@@ -1,0 +1,228 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Mayuko Gunji | Portfolio</title>
+
+<!-----------------💜💜💜 ビューポート 💜💜💜----------------->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#740040">
+
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+<!-----------------💜💜💜 ヘッダー 💜💜💜----------------->
+<script src="../js/header-scroll.js" defer></script>
+
+<!-----------------💜💜💜 ready関数 💜💜💜----------------->
+<script>
+$(function(){
+  $('.movies').slick({
+    autoplay: true, // 自動でスクロール
+    autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
+    speed: 9000, // スライドが流れる速度を設定
+    cssEase: "linear", // スライドの流れ方を等速に設定
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: false, // 操作による切り替えはさせない
+    arrows: false, // 矢印非表示
+    pauseOnFocus: false, // スライダーをフォーカスした時にスライドを停止させるか
+    pauseOnHover: false, // スライダーにマウスホバーした時にスライドを停止させるか
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+// スクロールして表示領域に入ったらclass付与
+$(function () {
+  $(".js-fadeUp").on("inview", function () {
+    $(this).addClass("is-inview");
+  });
+});
+
+</script>
+
+<script>
+$(function(){
+  $('.goodsslider').slick({
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: true,
+    arrows: true, // 矢印非表示
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+$(function () {
+  $(".regular_3").slick({
+  autoplay:true,
+    infinite: true, // スライドのループを有効にするか
+    slidesToShow: 5, // 表示するスライド数を設定
+    slidesToScroll: 1 // スクロールするスライド数を設定
+  });
+});
+</script>
+
+<!-----------------💛💛💛 フォント 💛💛💛----------------->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asset&family=Ballet:opsz@16..72&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="works-page">
+
+<!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
+<!-- 銀色の装飾画像：フォルダーより奥、ナビ文字より手前に配置 -->
+<img class="header-ornament" src="../img/navi.png" alt="" aria-hidden="true">
+
+<header class="site-header" id="siteHeader">
+  <nav class="global-nav">
+
+    <!-- 左側 -->
+    <div class="nav-left">
+      <a href="#about">ABOUT</a>
+      <a href="#work">WORK</a>
+    </div>
+
+    <!-- 中央ロゴ -->
+    <a class="brand-mark" href="../index.html">
+      <span class="brand-name">MAYUKO GUNJI</span>
+      <span class="brand-script">Portfolio</span>
+    </a>
+
+    <!-- 右側 -->
+    <div class="nav-right">
+      <a href="#gallery">GALLERY</a>
+      <a href="../index.html#contact">CONTACT</a>
+    </div>
+
+  </nav>
+</header>
+
+<!-- スクロールに合わせて動くフォルダー。画像と中身をDIVごと動かす -->
+
+
+<div class="folder-stage" aria-label="スクロールに合わせて展開するフォルダー">
+
+<!-----------------💛💛💛 ABOUT 💛💛💛----------------->
+
+  <!-- 奥：ブルー -->
+  <article class="folder folder--blue" data-folder="blue" aria-label="ブルーのフォルダー">
+    <img class="folder-texture" src="../img/file_blue_cutout.png" alt="" aria-hidden="true">
+    <div class="folder-content">
+      <!-- ブルーのフォルダー内に表示する内容をここに追加 -->
+
+      
+
+
+
+
+
+
+
+    </div>
+  </article>
+
+<!-----------------💛💛💛 WORKS 💛💛💛----------------->
+
+  <!-- 中：ゼブラ -->
+  <article class="folder folder--zebra" data-folder="zebra" aria-label="ゼブラ柄のフォルダー">
+    <img class="folder-texture" src="../img/file_zebra_cutout.png" alt="" aria-hidden="true">
+    <div class="folder-content">
+      <!-- ゼブラ柄のフォルダー内に表示する内容をここに追加 -->
+
+
+
+
+
+
+
+
+
+    </div>
+  </article>
+  
+<!-----------------💛💛💛 GALLERY 💛💛💛----------------->
+
+  <!-- 手前：グリーン -->
+  <article class="folder folder--green" data-folder="green" aria-label="グリーンのフォルダー">
+    <img class="folder-texture" src="../img/file_green_cutout.png" alt="" aria-hidden="true">
+    <div class="folder-content">
+      <!-- グリーンのフォルダー内に表示する内容をここに追加 -->
+
+
+
+
+
+
+
+      
+    </div>
+  </article>
+</div>
+
+
+  
+<!-----------------💛💛💛 CONTACT 💛💛💛----------------->
+<main>
+
+  <section class="works">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+    <img src="../img/test.png" alt="ポートフォリオ">
+  </section>
+
+
+</main>
+
+
+
+
+
+
+
+<!-----------------💛💛💛 フッター 💛💛💛----------------->
+
+<footer class="site-footer">
+  <p>© 2026 MAYUKO GUNJI</p>
+  <a href="#top">BACK TO TOP ↑</a>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="../js/folder-click.js" defer></script>
+
+</body>
+
+</html>
