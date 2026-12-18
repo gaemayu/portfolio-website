@@ -340,12 +340,10 @@ body.works-page main {
   margin-left: auto;
   display: flex;
   justify-content: flex-end;
-  gap: 30px;
-  border: #5b0d38 solid;
+  gap: 40px;
 }
 .folder--blue .folder-content > div{
   width: 25%;
-  border: #5b0d38 solid;
 }
 
 .folder--blue .profile > img{
@@ -365,6 +363,7 @@ body.works-page main {
   color: var(--plum);
   letter-spacing: -0.05em;
   font-size: 20px;
+  margin-top: 20px;
   margin-bottom: 10px;
 
 }
@@ -374,12 +373,11 @@ body.works-page main {
   gap: 20px;
   width: fit-content;
   margin: 0 auto;
-  border: #5b0d38 solid;
 
 }
 
 .folder--blue .language img{
-  width: 40px;
+  width: 60px;
 }
 
 
@@ -400,6 +398,7 @@ body.works-page main {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
   gap: 10px 0;
+  margin-top: 20px;
 }
 
 .skill-item {
@@ -438,18 +437,23 @@ body.works-page main {
 
 
 /* DESIGN FIELD */
+.designfield h2{
+  margin-bottom: 30px;
+}
+
 .designfield_inner{
   display: flex;
-
+  justify-content: flex-start;
+  margin-bottom: 20px;
+  margin-top: 20px;
 }
 
 .designfield_icon{
   width: 30%;
-  border: #5b0d38 solid;
 }
 
 .designfield_icon img{
-  width: 100%;
+  width: 80%;
 }
 
 .designfield_text{
@@ -458,14 +462,115 @@ body.works-page main {
 }
 
 .designfield_text h3{
-  border: #5b0d38 solid;
+  margin: 0;
 
+  font-family: "Rubik", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  color: var(--plum);
+  letter-spacing: -0.05em;
+  font-size: 16px;
 }
 
 .designfield_text p{
-  border: #5b0d38 solid;
+  margin-top: 10px;
+  font-size: 12px;
+  font-family: "Kiwi Maru", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: #3d3d3d; 
 
 }
+
+
+/* WORKS */
+
+
+/* WORKSのグリッド */
+/* WORKS：中身全体を80%にして右寄せ */
+.folder--zebra .folder-content {
+  left: auto;
+  right: 7%;
+  width: 70%;
+
+  top: 12%;
+  bottom: 13%;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+  height: 100%;
+  gap: 39px;
+}
+
+/* 各作品のカード */
+.work-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
+  background-color: var(--blue);
+}
+
+/* 画像共通 */
+.work-card img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+
+  object-fit: contain;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+}
+
+/* 通常時のオブジェクト */
+.work-object {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* パソコン画像は最初は非表示 */
+.work-preview {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+/* ホバーしたとき */
+.work-card.has-preview:hover .work-object {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.work-card.has-preview:hover .work-preview {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* キーボード操作にも対応 */
+.work-card.has-preview:focus-visible .work-preview {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 空きスペース */
+.work-card--empty {
+  background-color: var(--blue);
+}
+
+
+
 
 
 /* =====================================================
@@ -497,10 +602,6 @@ body.works-page .site-header.is-hidden {
 .works img {
   filter: drop-shadow(8px 8px 12px rgba(0, 0, 0, 0.519));
 }
-
-
-
-
 
 
 
