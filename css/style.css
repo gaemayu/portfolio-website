@@ -1,20 +1,21 @@
 @charset "utf-8";
 
  :root {
-  --plum: #5b0d38;
-  --blue: #C7E6EE;
-  --lime: #B2DB57;
+  --plum: #6b1515;
+  --blue: #B6DBE4;
+  --white: #efeac3;
   /* ナビ画像下端までをページの上部余白として確保 */
   --header-height: clamp(220px, 16.5vw, 340px);
   --folder-width: min(95vw, 1740px);
 }
 
 
-.rubik {
-  font-family: "Rubik", sans-serif;
+.Poppins {
+  font-family: "Poppins", sans-serif;
   font-optical-sizing: auto;
   font-weight: 900;
   font-style: normal;
+  letter-spacing: -0.05em;
 }
 
 * {
@@ -31,8 +32,10 @@ body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background: var(--plum);
-  font-family: "Rubik", sans-serif;
+  background: var(--white);
+  font-family: "Poppins", sans-serif;
+  letter-spacing: -0.05em;
+
 }
 
 a {
@@ -40,11 +43,48 @@ a {
   text-decoration: none;
 }
 
+
+
+/* =======================================
+カーソル✨
+========================================= */
+
+  /* キラキラ（星）の基本スタイル */
+  .sparkle {
+    position: fixed;
+    pointer-events: none; /* クリックやホバーの邪魔をしないようにする */
+    z-index: 9999;
+    user-select: none;
+    animation: sparkle-anim 0.8s ease-out forwards;
+  }
+
+  .sparkle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+  /* ふわっと落ちて消えるアニメーション */
+  @keyframes sparkle-anim {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(-50%, -10px) scale(1.2) rotate(90deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, 30px) scale(0) rotate(180deg);
+    }
+  }
+
+
+
 /* =====================================================
-   HEADER
-   navi.png（2165×556）の比率を維持したまま画面上へずらす。
-   これで上端はカンプのように画面外へ切れ、中央のハートまで見える。
-   装飾画像はフォルダーの奥、ナビ文字はフォルダーより手前。
+   TOP💛💛💛ヘッダー
 ===================================================== */
 .header-ornament {
   position: fixed;
@@ -106,23 +146,16 @@ a {
     0 0 5px rgba(255,255,255,0.45);
   transition: transform 180ms ease, opacity 180ms ease;
 
-  font-family: "Rubik", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-optical-sizing: auto;
   font-weight: 900;
   font-style: normal;
   color: var(--plum);
-  letter-spacing: -0.1em;
+  letter-spacing: -0.05em;
+  font-size: 14px;
 }
 
-footer a,
-footer p{
-  font-family: "Rubik", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 800;
-  font-style: normal;
-  color: var(--blue);
-  letter-spacing: -0.1em;
-}
+
 
 .nav-left a:hover,
 .nav-right a:hover {
@@ -157,7 +190,7 @@ footer p{
   left: 50%;
   z-index: 2;
 
-  color: #D8F5F5;
+  color: var(--blue);
   font-family: "Ballet", cursive;
   font-size: 100px;
   font-weight: 400;
@@ -185,6 +218,92 @@ footer p{
   position: relative;
   z-index: 1;
 }
+
+/* =====================================================
+   TOP💛💛💛フッター
+===================================================== */
+
+
+footer a,
+footer p{
+  font-family: "Poppins", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+  color: var(--plum);
+  letter-spacing: -0.05em;
+}
+
+
+/* =====================================================
+   TOP💛💛💛ヒーロー
+===================================================== */
+
+/* TOPの装飾エリア */
+.top-decoration {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--header-height);
+  width: 70%;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 150px;
+}
+
+.top_img {
+  width: 12%;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.27));
+
+}
+
+.top_img img{
+  width: 100%;
+}
+
+.scrolltoexpore {
+  position: absolute;
+  top: calc(100svh - 55px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.scrolltoexpore p,
+.top_text p{
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  color: var(--plum);
+  letter-spacing: 0.05em;
+  font-size: 13px;
+  letter-spacing: -0.05em;
+
+  pointer-events: none;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* =====================================================
    FOLDER STAGE
@@ -286,7 +405,8 @@ transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
 main {
   position: relative;
   z-index: 0;
-  padding-top: calc(var(--header-height) + 70vh);
+  padding-top: 100vh;
+  padding-top: 100svh;
 }
 
 /* WORKSページだけのコンテンツ開始位置 */
@@ -340,31 +460,40 @@ body.works-page main {
   margin-left: auto;
   display: flex;
   justify-content: flex-end;
-  gap: 40px;
+  gap: 50px;
+  padding: 30px 0;
 }
-.folder--blue .folder-content > div{
+
+.folder--blue .profile{
+  width: 20%;
+}
+
+.folder--blue .career_tools,
+.folder--blue .designfield{
   width: 25%;
 }
 
 .folder--blue .profile > img{
-  width: 80%;
-  margin-bottom: 50px;
+  width: 90%;
+  margin-bottom: 10px;
 }
 
 .folder--blue .profile-title img{
   width: 20px;
+  margin-right: 5px;
 }
 
 .folder--blue h2{
-  font-family: "Rubik", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-optical-sizing: auto;
   font-weight: 900;
   font-style: normal;
-  color: var(--plum);
+  color: #fcf3e0;
   letter-spacing: -0.05em;
   font-size: 20px;
   margin-top: 20px;
   margin-bottom: 10px;
+  border-bottom: #B6DBE4 solid 1px;
 
 }
 
@@ -372,12 +501,12 @@ body.works-page main {
   display: flex;
   gap: 20px;
   width: fit-content;
-  margin: 0 auto;
-
+  margin-left: 20px;
 }
 
 .folder--blue .language img{
-  width: 60px;
+  width: 40px;
+  height: auto;
 }
 
 
@@ -386,8 +515,8 @@ body.works-page main {
   font-family: "Kiwi Maru", serif;
   font-weight: 400;
   font-style: normal;
-  color: #3d3d3d; 
-  font-size: 10px; 
+  color: #fcf3e0;
+  font-size: 12px; 
   line-height: 20px;
   margin-bottom: 30px;
 }
@@ -397,7 +526,7 @@ body.works-page main {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
-  gap: 10px 0;
+  gap: 20px 0;
   margin-top: 20px;
 }
 
@@ -413,7 +542,7 @@ body.works-page main {
 
 .skill-icon {
   display: block;
-  width: 60%;
+  width: 45%;
   max-width: 120px;
   height: auto;
   object-fit: contain;
@@ -424,7 +553,7 @@ body.works-page main {
   justify-content: center;
   align-items: center;
   gap: 1px;
-  width: 90%;
+  width: 70%;
 }
 
 .skill-rating img {
@@ -454,6 +583,7 @@ body.works-page main {
 
 .designfield_icon img{
   width: 80%;
+  margin-left: auto;
 }
 
 .designfield_text{
@@ -464,11 +594,12 @@ body.works-page main {
 .designfield_text h3{
   margin: 0;
 
-  font-family: "Rubik", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-optical-sizing: auto;
   font-weight: 900;
   font-style: normal;
-  color: var(--plum);
+  color: #fcf3e0;
+
   letter-spacing: -0.05em;
   font-size: 16px;
 }
@@ -479,12 +610,15 @@ body.works-page main {
   font-family: "Kiwi Maru", serif;
   font-weight: 400;
   font-style: normal;
-  color: #3d3d3d; 
+  color: #fcf3e0;
 
 }
 
 
-/* WORKS */
+/* =====================================================
+   TOP💙💙💙💙WORKS
+===================================================== */
+
 
 
 /* WORKSのグリッド */
@@ -516,7 +650,7 @@ body.works-page main {
   min-height: 0;
   overflow: hidden;
 
-  background-color: var(--blue);
+  background-color: var(--white);
 }
 
 /* 画像共通 */
@@ -533,6 +667,9 @@ body.works-page main {
   transition:
     opacity 0.4s ease,
     transform 0.5s ease;
+
+filter: drop-shadow(4px 6px 2px rgba(0, 0, 0, 0.25));
+
 }
 
 /* 通常時のオブジェクト */
@@ -566,15 +703,58 @@ body.works-page main {
 
 /* 空きスペース */
 .work-card--empty {
-  background-color: var(--blue);
+  background-color: var(--white);
+}
+
+
+/* =====================================================
+   TOP💙💙💙💙CONTACT
+===================================================== */
+
+/* TOPページ：CONTACTでヘッダーを隠す */
+body.top .header-ornament,
+body.top .site-header {
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+body.top .header-ornament.is-hidden,
+body.top .site-header.is-hidden {
+  transform: translateY(-110%);
+}
+
+.page-section--contact {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--plum);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.contact-visual {
+  position: relative;
+  z-index: 1;
+}
+
+/* 背景の大きな文字画像 */
+.page-section--contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../img/MayukoGunji.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
+
+  pointer-events: none;
+  z-index: 0;
 }
 
 
 
-
-
 /* =====================================================
-   WORKS💙💙💙💙
+   WORKS💚💚💚💚
 ===================================================== */
 
 /* WORKSページだけヘッダーを動かす */
@@ -601,6 +781,11 @@ body.works-page .site-header.is-hidden {
 
 .works img {
   filter: drop-shadow(8px 8px 12px rgba(0, 0, 0, 0.519));
+}
+
+.folder--zebra .ring-image {
+  transform: scale(1.4);
+  transform-origin: center;
 }
 
 

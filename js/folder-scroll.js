@@ -53,6 +53,8 @@
   const phaseLength = 0.30; // 3%ずつ短い間をあけ、同時に動いて見えないようにする
 
   let frameRequested = false;
+  let clickedFolder = null;
+  let lastScrollY = window.scrollY;
   let lastViewportWidth = window.innerWidth;
 
   function documentTop(element) {
@@ -186,21 +188,24 @@ function setFolderState(folder, masterProgress, isMobile, isClosing) {
 
   let localProgress;
 
-  if (isClosing) {
-    // 閉じるときは全フォルダー共通の進捗を使う
-    localProgress = masterProgress;
-  } else {
-    // 開くときは従来どおり1枚ずつ
-    const phaseStart = settings.order * phaseStep;
-    const phaseEnd = phaseStart + phaseLength;
+if (isClosing) {
+  localProgress = masterProgress;
+} else {
+  const phaseStart = settings.order * phaseStep;
+  const phaseEnd = phaseStart + phaseLength;
 
-    const localRaw = clamp(
-      (masterProgress - phaseStart) /
-      (phaseEnd - phaseStart)
-    );
+  const localRaw = clamp(
+    (masterProgress - phaseStart) /
+    (phaseEnd - phaseStart)
+  );
 
-    localProgress = easeInOut(localRaw);
-  }
+  localProgress = easeInOut(localRaw);
+}
+
+// クリックされたフォルダーはスクロール位置に関係なく完全に開く
+if (clickedFolder === folder) {
+  localProgress = 1;
+}
 
   const closedX = isMobile
     ? settings.mobile.closedX
@@ -264,6 +269,22 @@ function render() {
     window.requestAnimationFrame(render);
   }
 
+// フォルダーをクリックしたとき
+folders.forEach((folder) => {
+  folder.addEventListener("click", (event) => {
+
+    if (event.target.closest("a, button")) return;
+
+    clickedFolder = clickedFolder === folder ? null : folder;
+
+    folders.forEach((item) => {
+      item.classList.toggle("is-clicked", item === clickedFolder);
+    });
+
+    requestRender();
+  });
+});
+
 
   // ナビからのアンカー移動もスクロール進捗に反映する。
   // htmlのscroll-padding-topを使い、ナビ画像の下に各セクションを合わせる。
@@ -276,8 +297,54 @@ function render() {
     });
   });
 
-  window.addEventListener("scroll", requestRender, { passive: true });
-  window.addEventListener("resize", () => {
+window.addEventListener("scroll", () => {
+
+  // フォルダーのクリック状態を解除
+  if (clickedFolder) {
+    clickedFolder = null;
+
+    folders.forEach((folder) => {
+      folder.classList.remove("is-clicked");
+    });
+  }
+
+  // 現在のスクロール位置
+  const currentScrollY = window.scrollY;
+
+  // CONTACTが画面の上から45%の位置まで来たか
+  const contactReached =
+    contactSection.getBoundingClientRect().top <= window.innerHeight * 0.45;
+
+  const headerElements = document.querySelectorAll(
+    ".header-ornament, .site-header"
+  );
+
+  if (!contactReached) {
+    // CONTACTより上なら表示
+    headerElements.forEach((element) => {
+      element.classList.remove("is-hidden");
+    });
+
+  } else if (currentScrollY > lastScrollY) {
+    // 下スクロールなら隠す
+    headerElements.forEach((element) => {
+      element.classList.add("is-hidden");
+    });
+
+  } else if (currentScrollY < lastScrollY) {
+    // 上スクロールなら表示
+    headerElements.forEach((element) => {
+      element.classList.remove("is-hidden");
+    });
+  }
+
+  lastScrollY = currentScrollY;
+
+  requestRender();
+
+}, { passive: true });
+
+window.addEventListener("resize", () => {
     if (lastViewportWidth !== window.innerWidth) {
       lastViewportWidth = window.innerWidth;
     }
